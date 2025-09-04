@@ -30,7 +30,13 @@ export default function Home() {
   const [projects, setProjects] = useState<Project[]>([])
   const [skills, setSkills] = useState<Skill[]>([])
   const [searchTerm, setSearchTerm] = useState('')
-  const [searchResults, setSearchResults] = useState<any>(null)
+  const [searchResults, setSearchResults] = useState<{
+    query: string;
+    results: {
+      projects: { count: number; data: Project[] };
+      skills: { count: number; data: Skill[] };
+    };
+  } | null>(null)
   const [loading, setLoading] = useState(true)
 
   // API base URL - change this to your Django server URL
@@ -133,7 +139,7 @@ export default function Home() {
           {/* Search Results */}
           {searchResults && (
             <div className="mt-6">
-              <h3 className="text-lg font-semibold mb-3">Search Results for "{searchResults.query}"</h3>
+              <h3 className="text-lg font-semibold mb-3">Search Results for &quot;{searchResults.query}&quot;</h3>
 
               {searchResults.results.projects.count > 0 && (
                 <div className="mb-4">
